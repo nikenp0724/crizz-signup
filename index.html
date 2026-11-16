@@ -54,14 +54,15 @@ legend{padding:0;margin-bottom:14px;font-family:var(--display);font-weight:700;f
 .q > label,.q > .label{font-weight:600;font-size:15px}
 .hint{font-size:13px;color:var(--muted);margin:-2px 0 2px}
 .opt{font-weight:500;color:var(--muted);font-size:13px}
-input[type=text],input[type=tel],input[type=number],select,textarea{
+input[type=text],input[type=tel],input[type=email],input[type=number],select,textarea{
   width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background-color:var(--soft);
   font:inherit;font-size:16px;color:var(--ink);transition:border-color .15s ease,background-color .15s ease;
 }
 textarea{min-height:96px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-bright);background-color:#fff}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:480px){.row2{grid-template-columns:1fr}}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.row2 > .q{margin-bottom:0}
+@media (max-width:480px){.row2{grid-template-columns:1fr;gap:18px}}
 
 /* segmented choices */
 .choices{display:flex;flex-wrap:wrap;gap:8px}
@@ -93,11 +94,29 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-bri
 .callout b{font-family:var(--display)}
 .callout.imp{background-color:#EEF2FF;border-color:#C9D3FA}
 .callout.stop{background-color:#FDECEE;border-color:#F4C2C8;color:#7A1522}
+.callout.warn{background-color:#FFF6D6;border-color:#F0E2A8;color:#5C4600}
+
+/* camera: the section that matters most */
+.camfs{margin:14px -12px 0;padding:22px 12px;border:2px solid var(--blue);border-radius:16px;background-color:#F5F7FF}
+.camfs legend{float:left;width:100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.camfs legend + *{clear:both}
+.camfs + fieldset{padding-top:30px}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;background-color:var(--bad);color:#fff;font-size:11px;letter-spacing:.1em}
+.camlead{margin:0 0 14px;font-size:15px}
+.camlead b{font-family:var(--display);font-size:17px;color:var(--blue)}
+.choices.cam{flex-direction:column}
+.choices.cam .choice span{width:100%;justify-content:space-between;min-height:54px;border-radius:14px;background-color:#fff}
+.choices.cam .choice.top span{border-color:var(--blue);border-width:2px;font-size:16px;min-height:62px}
+.choices.cam .choice.top input:checked + span{background-color:var(--blue);color:#fff}
+.pick{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background-color:#E9A400;color:var(--ink)}
+.socials{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.socials{grid-template-columns:1fr}}
+.socials label{font-size:13px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:4px}
 
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer}
 .check input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
 .err{font-size:13px;color:var(--bad);font-weight:500}
-.q.invalid input,.q.invalid select{border-color:var(--bad)}
+.q.invalid input,.q.invalid select,.q.invalid textarea{border-color:var(--bad)}
 .q.invalid .choice span,.q.invalid .chip{border-color:#F0B3BA}
 
 .submit{
@@ -124,7 +143,7 @@ footer a{color:#fff}
   <img class="avatar" src="crizz-logo.png" alt="Crizz" width="112" height="112">
   <p class="wordmark">CRIZZ.</p>
   <h1>Be in a Crizz video</h1>
-  <p>Anime fan or never watched a single episode, there's a spot for you. Takes about 2 minutes.</p>
+  <p>Anime fan or never watched a single episode, there's a spot for you. Takes about 2 minutes. Cam on gets picked first.</p>
 </header>
 
 <main class="wrap">
@@ -137,10 +156,29 @@ footer a{color:#fff}
 
       <fieldset>
         <legend>About you</legend>
-        <div class="q" data-q="name">
-          <label for="name">What should we call you?</label>
-          <input type="text" id="name" name="name" maxlength="40" autocomplete="nickname" placeholder="Your name or gamertag">
-          <span class="err" hidden>Tell us what to call you.</span>
+        <div class="row2">
+          <div class="q" data-q="first">
+            <label for="first">First name</label>
+            <input type="text" id="first" name="first" maxlength="40" autocomplete="given-name" placeholder="First name">
+            <span class="err" hidden>Add your first name.</span>
+          </div>
+          <div class="q" data-q="last">
+            <label for="last">Last name</label>
+            <input type="text" id="last" name="last" maxlength="40" autocomplete="family-name" placeholder="Last name">
+            <span class="err" hidden>Add your last name.</span>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="q" data-q="email">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" maxlength="80" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com">
+            <span class="err" hidden>Enter a real email.</span>
+          </div>
+          <div class="q" data-q="phone">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" maxlength="20" autocomplete="tel" placeholder="(555) 123-4567">
+            <span class="err" hidden>Enter your phone number.</span>
+          </div>
         </div>
         <div class="q" data-q="discord">
           <label for="discord">Discord username</label>
@@ -164,12 +202,6 @@ footer a{color:#fff}
           </div>
         </div>
         <div class="callout stop" id="tooYoung" hidden>You need to be 13 or older to sign up. Thanks for wanting to be in a video, come back when you're 13!</div>
-        <div class="q" data-q="phone" id="phoneQ" hidden>
-          <label for="phone">Phone number <span class="opt">(optional)</span></label>
-          <p class="hint">Only used to reach you about a video if Discord doesn't work.</p>
-          <input type="tel" id="phone" name="phone" maxlength="20" autocomplete="tel" placeholder="(555) 123-4567">
-          <span class="err" hidden>That doesn't look like a phone number.</span>
-        </div>
         <div class="q" data-q="gender">
           <span class="label" id="genderL">Gender</span>
           <div class="choices" role="radiogroup" aria-labelledby="genderL">
@@ -182,16 +214,43 @@ footer a{color:#fff}
         </div>
       </fieldset>
 
-      <fieldset>
-        <legend>On camera</legend>
+      <fieldset class="camfs">
+        <legend>On camera <span class="badge">VERY IMPORTANT</span></legend>
+        <p class="camlead"><b>Having your cam on matters a lot.</b> Almost every video needs people on camera, so cam-on sign-ups get picked first.</p>
         <div class="q" data-q="webcam">
-          <span class="label" id="camL">Are you comfortable being on webcam?</span>
-          <div class="choices big" role="radiogroup" aria-labelledby="camL">
-            <label class="choice"><input type="radio" name="webcam" value="Yes, cam on"><span>Yes, cam on</span></label>
-            <label class="choice"><input type="radio" name="webcam" value="Voice only"><span>Voice only</span></label>
+          <span class="label" id="camL">Will you have your webcam on?</span>
+          <div class="choices cam" role="radiogroup" aria-labelledby="camL">
+            <label class="choice top"><input type="radio" name="webcam" value="Yes, cam on"><span>Yes, my cam will be on <i class="pick">Picked first</i></span></label>
             <label class="choice"><input type="radio" name="webcam" value="Not sure yet"><span>Not sure yet</span></label>
+            <label class="choice"><input type="radio" name="webcam" value="Voice only"><span>Voice only, no cam</span></label>
           </div>
           <span class="err" hidden>Pick one.</span>
+        </div>
+        <div class="callout warn" id="camNudge" hidden><b>Heads up:</b> voice-only spots are rare. If there's any way you can turn your cam on, pick yes. It's the biggest thing that gets you in a video.</div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Content creator</legend>
+        <div class="q" data-q="creator">
+          <span class="label" id="creatorL">Do you make content?</span>
+          <p class="hint">YouTube, TikTok, Twitch, Instagram, anything counts.</p>
+          <div class="choices big" role="radiogroup" aria-labelledby="creatorL">
+            <label class="choice"><input type="radio" name="creator" value="Yes"><span>Yes, I'm a creator</span></label>
+            <label class="choice"><input type="radio" name="creator" value="No"><span>No</span></label>
+          </div>
+          <span class="err" hidden>Pick one.</span>
+        </div>
+        <div class="q" data-q="socials" id="socialsQ" hidden>
+          <span class="label">Link your socials</span>
+          <p class="hint">Add at least one. A @handle or a full link both work.</p>
+          <div class="socials">
+            <label>YouTube<input type="text" id="soc_yt" maxlength="120" autocapitalize="off" spellcheck="false" placeholder="@channel"></label>
+            <label>TikTok<input type="text" id="soc_tt" maxlength="120" autocapitalize="off" spellcheck="false" placeholder="@handle"></label>
+            <label>Twitch<input type="text" id="soc_tw" maxlength="120" autocapitalize="off" spellcheck="false" placeholder="twitch.tv/name"></label>
+            <label>Instagram<input type="text" id="soc_ig" maxlength="120" autocapitalize="off" spellcheck="false" placeholder="@handle"></label>
+          </div>
+          <input type="text" id="soc_other" maxlength="200" autocapitalize="off" spellcheck="false" placeholder="Anywhere else? (X, Kick, etc.)" aria-label="Other socials" style="margin-top:4px">
+          <span class="err" hidden>Add at least one social.</span>
         </div>
       </fieldset>
 
@@ -337,12 +396,14 @@ function update(){
   const age = ageVal();
   const tooYoung = age !== null && age < 13;
   $("tooYoung").hidden = !tooYoung;
-  $("phoneQ").hidden = !(age !== null && age >= 18);
   $("guardianQ").hidden = !(age !== null && age >= 13 && age < 18);
   $("submit").disabled = tooYoung;
   const w = radio("watched");
   $("yesAnime").hidden = w !== "Yes";
   $("noAnime").hidden = w !== "No";
+  const cam = radio("webcam");
+  $("camNudge").hidden = !(cam === "Voice only" || cam === "Not sure yet");
+  $("socialsQ").hidden = radio("creator") !== "Yes";
 }
 form.addEventListener("input", e => { update(); const q = e.target.closest("[data-q]"); if (q) clearErr(q.dataset.q); });
 form.addEventListener("change", update);
@@ -354,15 +415,21 @@ function setErr(key, on){
   const m = q.querySelector(".err"); if (m) m.hidden = !on;
 }
 function clearErr(key){ setErr(key, false); }
+const SOC = [["YouTube","soc_yt"],["TikTok","soc_tt"],["Twitch","soc_tw"],["Instagram","soc_ig"],["Other","soc_other"]];
+function socials(){ return SOC.map(([n,id]) => [n, $(id).value.trim()]).filter(x => x[1]).map(x => x[0]+": "+x[1]).join(" | "); }
 function validate(){
   const age = ageVal();
   const checks = {
-    name: $("name").value.trim().length > 0,
+    first: $("first").value.trim().length > 0,
+    last: $("last").value.trim().length > 0,
+    email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("email").value.trim()),
+    phone: /^[+()\-.\s\d]{7,20}$/.test($("phone").value.trim()) && $("phone").value.replace(/\D/g,"").length >= 7,
     discord: $("discord").value.trim().length > 1,
     age: age !== null && age >= 13 && age <= 99,
-    phone: $("phoneQ").hidden || !$("phone").value.trim() || /^[+()\-.\s\d]{7,20}$/.test($("phone").value.trim()),
     gender: !!radio("gender"),
     webcam: !!radio("webcam"),
+    creator: !!radio("creator"),
+    socials: radio("creator") !== "Yes" || socials().length > 0,
     watched: !!radio("watched"),
     anime: radio("watched") !== "Yes" || seenList().length > 0,
     imposter: radio("watched") !== "No" || !!radio("imposter"),
@@ -388,13 +455,17 @@ form.addEventListener("submit", async e => {
   const yes = radio("watched") === "Yes";
   const data = new URLSearchParams({
     website: form.website.value,
-    name: $("name").value.trim(),
+    first: $("first").value.trim(),
+    last: $("last").value.trim(),
+    email: $("email").value.trim(),
     discord: $("discord").value.trim(),
     age: String(ageVal()),
-    phone: $("phoneQ").hidden ? "" : $("phone").value.trim(),
+    phone: $("phone").value.trim(),
     gender: radio("gender"),
     timezone: $("timezone").value,
     webcam: radio("webcam"),
+    creator: radio("creator"),
+    socials: radio("creator") === "Yes" ? socials() : "",
     watched: radio("watched"),
     anime: yes ? seenList().join(", ") : "",
     favorites: yes ? [...favs].join(", ") : "",
