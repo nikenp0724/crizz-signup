@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Be in a Crizz Video</title>
+<meta name="description" content="Sign up to be in Crizz's YouTube videos. Anime fan or not, there's a spot for you.">
+<meta property="og:title" content="Be in a Crizz Video">
+<meta property="og:description" content="Sign up to be in Crizz's YouTube videos. Anime fan or not, there's a spot for you.">
+<meta property="og:image" content="crizz-logo.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Crizz's channel look: banner blue, white type, a white-ringed avatar. One white card holds the form. */
+:root{
+  --blue:#243E9B;        /* channel banner */
+  --blue-deep:#1B2F78;
+  --blue-bright:#004AAD; /* avatar circle */
+  --ink:#0F0F0F;         /* YouTube dark */
+  --paper:#FFFFFF;
+  --line:#E3E6EF;
+  --muted:#5B6275;
+  --soft:#F3F5FB;
+  --bad:#C62E3F;
+  --display:"Poppins",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background-color:var(--blue);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--blue-bright)}
+
+/* ---------- header ---------- */
+.hero{color:#fff;text-align:center;padding:40px 20px 28px}
+.avatar{width:112px;height:112px;border-radius:50%;display:block;margin:0 auto;border:4px solid #fff;box-shadow:0 10px 30px rgba(8,16,48,.35);background-color:var(--blue-bright)}
+.wordmark{margin:14px 0 0;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.32em;padding-left:.32em}
+.hero h1{margin:18px 0 8px;font-family:var(--display);font-weight:800;font-size:clamp(30px,7vw,44px);line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+.hero p{margin:0 auto;max-width:34ch;font-size:16px;color:rgba(255,255,255,.86)}
+
+/* ---------- card ---------- */
+.wrap{padding:0 16px 48px}
+.card{max-width:640px;margin:0 auto;background-color:var(--paper);border-radius:20px;box-shadow:0 20px 50px rgba(8,16,48,.28);overflow:hidden}
+.preview{background-color:#FFF6D6;color:#5C4600;font-size:13.5px;padding:10px 20px;border-bottom:1px solid #F0E2A8}
+form{padding:8px 24px 28px}
+fieldset{border:0;margin:0;padding:22px 0;border-bottom:1px solid var(--line);min-width:0}
+fieldset:last-of-type{border-bottom:0}
+legend{padding:0;margin-bottom:14px;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.q{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.q:last-child{margin-bottom:0}
+.q > label,.q > .label{font-weight:600;font-size:15px}
+.hint{font-size:13px;color:var(--muted);margin:-2px 0 2px}
+.opt{font-weight:500;color:var(--muted);font-size:13px}
+input[type=text],input[type=tel],input[type=number],select,textarea{
+  width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background-color:var(--soft);
+  font:inherit;font-size:16px;color:var(--ink);transition:border-color .15s ease,background-color .15s ease;
+}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-bright);background-color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.row2{grid-template-columns:1fr}}
+
+/* segmented choices */
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice span{
+  display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);
+  background-color:var(--soft);font-weight:600;font-size:15px;cursor:pointer;user-select:none;transition:all .15s ease;
+}
+.choice input:checked + span{background-color:var(--blue);border-color:var(--blue);color:#fff}
+.choice input:focus-visible + span{outline:3px solid rgba(0,74,173,.35);outline-offset:2px}
+.choices.big .choice{flex:1 1 140px}
+.choices.big .choice span{width:100%;justify-content:center;min-height:52px;border-radius:14px}
+
+/* anime chips */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  min-height:38px;padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);background-color:var(--soft);
+  font:inherit;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;transition:all .12s ease;
+}
+.chip[aria-pressed="true"]{background-color:var(--blue);border-color:var(--blue);color:#fff}
+.chips.fav .chip[aria-pressed="true"]{background-color:#E9A400;border-color:#E9A400;color:var(--ink)}
+.chips.hate .chip[aria-pressed="true"]{background-color:var(--bad);border-color:var(--bad);color:#fff}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.chip:focus-visible{outline:3px solid rgba(0,74,173,.35);outline-offset:2px}
+.counter{font-size:12.5px;color:var(--muted);font-weight:500}
+
+.callout{border-radius:14px;padding:14px 16px;background-color:var(--soft);border:1.5px solid var(--line);font-size:14.5px}
+.callout b{font-family:var(--display)}
+.callout.imp{background-color:#EEF2FF;border-color:#C9D3FA}
+.callout.stop{background-color:#FDECEE;border-color:#F4C2C8;color:#7A1522}
+
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer}
+.check input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
+.err{font-size:13px;color:var(--bad);font-weight:500}
+.q.invalid input,.q.invalid select{border-color:var(--bad)}
+.q.invalid .choice span,.q.invalid .chip{border-color:#F0B3BA}
+
+.submit{
+  width:100%;min-height:56px;margin-top:22px;border:0;border-radius:14px;background-color:var(--blue);color:#fff;
+  font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.01em;cursor:pointer;transition:background-color .15s ease,transform .1s ease;
+}
+.submit:hover{background-color:var(--blue-deep)}
+.submit:active{transform:translateY(1px)}
+.submit:disabled{opacity:.6;cursor:progress}
+.fine{font-size:12.5px;color:var(--muted);text-align:center;margin:14px 0 0}
+
+.done{padding:44px 24px;text-align:center}
+.done h2{margin:0 0 8px;font-family:var(--display);font-weight:800;font-size:28px;color:var(--blue)}
+.done p{margin:0 auto;max-width:36ch;color:var(--muted)}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+footer{color:rgba(255,255,255,.7);text-align:center;font-size:12.5px;padding:0 20px 32px}
+footer a{color:#fff}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="avatar" src="crizz-logo.png" alt="Crizz" width="112" height="112">
+  <p class="wordmark">CRIZZ.</p>
+  <h1>Be in a Crizz video</h1>
+  <p>Anime fan or never watched a single episode, there's a spot for you. Takes about 2 minutes.</p>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <div class="preview" id="previewNote" hidden>Preview mode: sign-ups aren't being saved yet. Paste your Apps Script link into <code>SCRIPT_URL</code> at the bottom of this file.</div>
+
+    <form id="form" novalidate>
+      <!-- bots fill this in, people never see it -->
+      <div class="trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <fieldset>
+        <legend>About you</legend>
+        <div class="q" data-q="name">
+          <label for="name">What should we call you?</label>
+          <input type="text" id="name" name="name" maxlength="40" autocomplete="nickname" placeholder="Your name or gamertag">
+          <span class="err" hidden>Tell us what to call you.</span>
+        </div>
+        <div class="q" data-q="discord">
+          <label for="discord">Discord username</label>
+          <p class="hint">This is how we'll reach you, so double-check it.</p>
+          <input type="text" id="discord" name="discord" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. crizzfan123">
+          <span class="err" hidden>Add your Discord username.</span>
+        </div>
+        <div class="row2">
+          <div class="q" data-q="age">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" inputmode="numeric" min="13" max="99" placeholder="Age">
+            <span class="err" hidden>Enter your age.</span>
+          </div>
+          <div class="q">
+            <label for="timezone">Time zone <span class="opt">(optional)</span></label>
+            <select id="timezone" name="timezone">
+              <option value="">Pick one</option>
+              <option>Eastern (ET)</option><option>Central (CT)</option><option>Mountain (MT)</option><option>Pacific (PT)</option>
+              <option>UK / Europe</option><option>Somewhere else</option>
+            </select>
+          </div>
+        </div>
+        <div class="callout stop" id="tooYoung" hidden>You need to be 13 or older to sign up. Thanks for wanting to be in a video, come back when you're 13!</div>
+        <div class="q" data-q="phone" id="phoneQ" hidden>
+          <label for="phone">Phone number <span class="opt">(optional)</span></label>
+          <p class="hint">Only used to reach you about a video if Discord doesn't work.</p>
+          <input type="tel" id="phone" name="phone" maxlength="20" autocomplete="tel" placeholder="(555) 123-4567">
+          <span class="err" hidden>That doesn't look like a phone number.</span>
+        </div>
+        <div class="q" data-q="gender">
+          <span class="label" id="genderL">Gender</span>
+          <div class="choices" role="radiogroup" aria-labelledby="genderL">
+            <label class="choice"><input type="radio" name="gender" value="Male"><span>Male</span></label>
+            <label class="choice"><input type="radio" name="gender" value="Female"><span>Female</span></label>
+            <label class="choice"><input type="radio" name="gender" value="Non-binary"><span>Non-binary</span></label>
+            <label class="choice"><input type="radio" name="gender" value="Prefer not to say"><span>Prefer not to say</span></label>
+          </div>
+          <span class="err" hidden>Pick one.</span>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>On camera</legend>
+        <div class="q" data-q="webcam">
+          <span class="label" id="camL">Are you comfortable being on webcam?</span>
+          <div class="choices big" role="radiogroup" aria-labelledby="camL">
+            <label class="choice"><input type="radio" name="webcam" value="Yes, cam on"><span>Yes, cam on</span></label>
+            <label class="choice"><input type="radio" name="webcam" value="Voice only"><span>Voice only</span></label>
+            <label class="choice"><input type="radio" name="webcam" value="Not sure yet"><span>Not sure yet</span></label>
+          </div>
+          <span class="err" hidden>Pick one.</span>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Anime</legend>
+        <div class="q" data-q="watched">
+          <span class="label" id="watchedL">Have you watched anime?</span>
+          <div class="choices big" role="radiogroup" aria-labelledby="watchedL">
+            <label class="choice"><input type="radio" name="watched" value="Yes"><span>Yes</span></label>
+            <label class="choice"><input type="radio" name="watched" value="No"><span>No, never</span></label>
+          </div>
+          <span class="err" hidden>Pick one.</span>
+        </div>
+
+        <div id="noAnime" hidden>
+          <div class="callout imp"><b>That's not a problem.</b> You can still be in videos. Some of Crizz's videos need people who've never watched anime, like imposter videos where you try to pass as a fan.</div>
+          <div class="q" data-q="imposter" style="margin-top:16px">
+            <span class="label" id="impL">Down to be an imposter in a video?</span>
+            <div class="choices" role="radiogroup" aria-labelledby="impL">
+              <label class="choice"><input type="radio" name="imposter" value="Yes"><span>Yes, sign me up</span></label>
+              <label class="choice"><input type="radio" name="imposter" value="Maybe"><span>Maybe</span></label>
+              <label class="choice"><input type="radio" name="imposter" value="No"><span>No, other videos only</span></label>
+            </div>
+            <span class="err" hidden>Pick one.</span>
+          </div>
+        </div>
+
+        <div id="yesAnime" hidden>
+          <div class="q" data-q="anime">
+            <span class="label">Which ones have you watched?</span>
+            <p class="hint">Tap every one you've seen. <span class="counter" id="watchCount"></span></p>
+            <div class="chips" id="watchChips"></div>
+            <input type="text" id="otherAnime" maxlength="200" placeholder="Others? Separate with commas" aria-label="Other anime you've watched" style="margin-top:6px">
+            <span class="err" hidden>Pick at least one, or type it in.</span>
+          </div>
+          <div class="q">
+            <span class="label">Your favorites <span class="opt">(up to 3)</span></span>
+            <p class="hint" id="favHint">Pick from the ones you've watched.</p>
+            <div class="chips fav" id="favChips"></div>
+          </div>
+          <div class="q">
+            <span class="label">Most hated <span class="opt">(up to 3)</span></span>
+            <p class="hint" id="hateHint">Overrated, boring, or just bad. Be honest.</p>
+            <div class="chips hate" id="hateChips"></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Last thing</legend>
+        <div class="q">
+          <label for="notes">Anything else we should know? <span class="opt">(optional)</span></label>
+          <textarea id="notes" name="notes" maxlength="500" placeholder="Your hottest anime take, the videos you'd want to be in, when you're usually free..."></textarea>
+        </div>
+        <div class="q" data-q="guardian" id="guardianQ" hidden>
+          <label class="check"><input type="checkbox" id="guardian" name="guardian" value="Yes"><span>I'm under 18 and a parent or guardian knows I'm signing up.</span></label>
+          <span class="err" hidden>A parent or guardian needs to know before you sign up.</span>
+        </div>
+        <div class="q" data-q="consent">
+          <label class="check"><input type="checkbox" id="consent" name="consent" value="Yes"><span>It's OK for Crizz's team to contact me about being in videos. My info is only used for that.</span></label>
+          <span class="err" hidden>Check this so we can reach you.</span>
+        </div>
+        <button class="submit" type="submit" id="submit">Sign me up</button>
+        <p class="fine">Only Crizz's team sees your answers. Want your info deleted? Email <span>CrizzFN@gmail.com</span>.</p>
+      </fieldset>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <h2>You're on the list</h2>
+      <p>If you're picked for a video, Crizz's team will message you on Discord. Keep an eye out.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Watch <a href="https://www.youtube.com/@crizzofficial35" target="_blank" rel="noopener">Crizz Live on YouTube</a> · Follow <a href="https://www.twitch.tv/crizzofficial" target="_blank" rel="noopener">CrizzOfficial on Twitch</a>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* ====== SETUP: paste your Google Apps Script web app link between the quotes ====== */
+const SCRIPT_URL = "";
+/* ================================================================================== */
+
+const ANIME = ["Attack on Titan","One Piece","Naruto","Dragon Ball","Demon Slayer","Jujutsu Kaisen","My Hero Academia",
+  "Hunter x Hunter","Bleach","Death Note","Chainsaw Man","Solo Leveling","Code Geass","Fullmetal Alchemist",
+  "Tokyo Ghoul","Black Clover","Seven Deadly Sins","One Punch Man","Mob Psycho 100","JoJo's Bizarre Adventure",
+  "Vinland Saga","Blue Lock","Spy x Family","Frieren","Dandadan","Haikyu!!","Sword Art Online","Neon Genesis Evangelion",
+  "Cyberpunk: Edgerunners","Your Lie in April","Tokyo Revengers","Classroom of the Elite","Kaiju No. 8","Bungo Stray Dogs"];
+const MAX_PICK = 3;
+
+const $ = id => document.getElementById(id);
+const form = $("form");
+const watched = new Set(), favs = new Set(), hates = new Set();
+if (!SCRIPT_URL) $("previewNote").hidden = false;
+
+/* ---------- chips ---------- */
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function chip(name, on, disabled){
+  return '<button type="button" class="chip" data-a="'+esc(name)+'" aria-pressed="'+on+'"'+(disabled?" disabled":"")+'>'+esc(name)+'</button>';
+}
+function otherList(){
+  return $("otherAnime").value.split(",").map(s => s.trim()).filter(Boolean).slice(0,10);
+}
+function seenList(){ return ANIME.filter(a => watched.has(a)).concat(otherList()); }
+function renderWatch(){
+  $("watchChips").innerHTML = ANIME.map(a => chip(a, watched.has(a), false)).join("");
+}
+function renderPicks(){
+  const seen = seenList();
+  [...favs].forEach(a => { if (!seen.includes(a)) favs.delete(a); });
+  [...hates].forEach(a => { if (!seen.includes(a)) hates.delete(a); });
+  const pickChips = (set, other) => seen.map(a => chip(a, set.has(a), other.has(a) || (!set.has(a) && set.size >= MAX_PICK))).join("");
+  $("favChips").innerHTML = pickChips(favs, hates);
+  $("hateChips").innerHTML = pickChips(hates, favs);
+  $("favHint").textContent = seen.length ? "Pick from the ones you've watched." : "Pick the anime you've watched first.";
+  $("hateHint").textContent = seen.length ? "Overrated, boring, or just bad. Be honest." : "Pick the anime you've watched first.";
+  $("watchCount").textContent = seen.length ? seen.length + " picked" : "";
+}
+$("watchChips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  const a = b.dataset.a;
+  watched.has(a) ? watched.delete(a) : watched.add(a);
+  b.setAttribute("aria-pressed", watched.has(a));
+  renderPicks(); clearErr("anime");
+});
+$("otherAnime").addEventListener("input", () => { renderPicks(); clearErr("anime"); });
+function togglePick(set, e){
+  const b = e.target.closest(".chip"); if (!b || b.disabled) return;
+  const a = b.dataset.a;
+  set.has(a) ? set.delete(a) : (set.size < MAX_PICK && set.add(a));
+  renderPicks();
+}
+$("favChips").addEventListener("click", e => togglePick(favs, e));
+$("hateChips").addEventListener("click", e => togglePick(hates, e));
+
+/* ---------- branching ---------- */
+const radio = n => { const r = form.querySelector('input[name="'+n+'"]:checked'); return r ? r.value : ""; };
+function ageVal(){ const n = parseInt($("age").value, 10); return isNaN(n) ? null : n; }
+function update(){
+  const age = ageVal();
+  const tooYoung = age !== null && age < 13;
+  $("tooYoung").hidden = !tooYoung;
+  $("phoneQ").hidden = !(age !== null && age >= 18);
+  $("guardianQ").hidden = !(age !== null && age >= 13 && age < 18);
+  $("submit").disabled = tooYoung;
+  const w = radio("watched");
+  $("yesAnime").hidden = w !== "Yes";
+  $("noAnime").hidden = w !== "No";
+}
+form.addEventListener("input", e => { update(); const q = e.target.closest("[data-q]"); if (q) clearErr(q.dataset.q); });
+form.addEventListener("change", update);
+
+/* ---------- validation ---------- */
+function setErr(key, on){
+  const q = form.querySelector('[data-q="'+key+'"]'); if (!q) return;
+  q.classList.toggle("invalid", on);
+  const m = q.querySelector(".err"); if (m) m.hidden = !on;
+}
+function clearErr(key){ setErr(key, false); }
+function validate(){
+  const age = ageVal();
+  const checks = {
+    name: $("name").value.trim().length > 0,
+    discord: $("discord").value.trim().length > 1,
+    age: age !== null && age >= 13 && age <= 99,
+    phone: $("phoneQ").hidden || !$("phone").value.trim() || /^[+()\-.\s\d]{7,20}$/.test($("phone").value.trim()),
+    gender: !!radio("gender"),
+    webcam: !!radio("webcam"),
+    watched: !!radio("watched"),
+    anime: radio("watched") !== "Yes" || seenList().length > 0,
+    imposter: radio("watched") !== "No" || !!radio("imposter"),
+    guardian: $("guardianQ").hidden || $("guardian").checked,
+    consent: $("consent").checked
+  };
+  let first = null;
+  Object.keys(checks).forEach(k => { setErr(k, !checks[k]); if (!checks[k] && !first) first = k; });
+  if (first){
+    const el = form.querySelector('[data-q="'+first+'"]');
+    el.scrollIntoView({behavior: "smooth", block: "center"});
+    const f = el.querySelector("input,select,textarea"); if (f && f.type !== "radio") setTimeout(() => f.focus({preventScroll:true}), 300);
+    return false;
+  }
+  return true;
+}
+
+/* ---------- submit ---------- */
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (ageVal() !== null && ageVal() < 13) return;
+  if (!validate()) return;
+  const yes = radio("watched") === "Yes";
+  const data = new URLSearchParams({
+    website: form.website.value,
+    name: $("name").value.trim(),
+    discord: $("discord").value.trim(),
+    age: String(ageVal()),
+    phone: $("phoneQ").hidden ? "" : $("phone").value.trim(),
+    gender: radio("gender"),
+    timezone: $("timezone").value,
+    webcam: radio("webcam"),
+    watched: radio("watched"),
+    anime: yes ? seenList().join(", ") : "",
+    favorites: yes ? [...favs].join(", ") : "",
+    hated: yes ? [...hates].join(", ") : "",
+    imposter: yes ? "" : radio("imposter"),
+    notes: $("notes").value.trim(),
+    guardian: $("guardianQ").hidden ? "" : "Yes"
+  });
+  const btn = $("submit");
+  btn.disabled = true; btn.textContent = "Sending...";
+  try {
+    if (SCRIPT_URL) {
+      await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: data });
+    } else {
+      console.log("Preview mode, not saved:", Object.fromEntries(data));
+    }
+    form.hidden = true; $("previewNote").hidden = true; $("done").hidden = false;
+    window.scrollTo({top: 0, behavior: "smooth"});
+  } catch (err) {
+    btn.disabled = false; btn.textContent = "Sign me up";
+    alertBox("Couldn't send that. Check your connection and try again.");
+  }
+});
+function alertBox(msg){
+  let el = $("sendErr");
+  if (!el){ el = document.createElement("p"); el.id = "sendErr"; el.className = "err"; el.style.textAlign = "center"; el.setAttribute("role","alert"); $("submit").after(el); }
+  el.textContent = msg;
+}
+
+renderWatch(); renderPicks(); update();
+})();
+</script>
+</body>
+</html>
