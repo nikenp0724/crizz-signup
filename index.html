@@ -171,6 +171,7 @@ footer a{color:#fff}
         <div class="row2">
           <div class="q" data-q="email">
             <label for="email">Email</label>
+            <p class="hint">This is how we'll reach you, so double-check it.</p>
             <input type="email" id="email" name="email" maxlength="80" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com">
             <span class="err" hidden>Enter a real email.</span>
           </div>
@@ -181,10 +182,10 @@ footer a{color:#fff}
           </div>
         </div>
         <div class="q" data-q="discord">
-          <label for="discord">Discord username</label>
-          <p class="hint">This is how we'll reach you, so double-check it.</p>
+          <label for="discord">Discord username <span class="opt">(optional)</span></label>
+          <p class="hint">Not required to sign up. Segments are usually run on Discord though, so if you're picked you'll need an account.</p>
           <input type="text" id="discord" name="discord" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. crizzfan123">
-          <span class="err" hidden>Add your Discord username.</span>
+          <span class="err" hidden>That doesn't look like a Discord username.</span>
         </div>
         <div class="row2">
           <div class="q" data-q="age">
@@ -320,7 +321,8 @@ footer a{color:#fff}
 
     <div class="done" id="done" hidden>
       <h2>You're on the list</h2>
-      <p>If you're picked for a video, Crizz's team will message you on Discord. Keep an eye out.</p>
+      <p>If you're picked for a video, Crizz's team will email you. Keep an eye on your inbox (and spam folder).</p>
+      <div class="callout imp" style="margin:18px auto 0;max-width:440px;text-align:left"><b>Heads up: get Discord.</b> Most segments are run on Discord, so if you're picked you'll need it to join. If you don't have it yet, grab it free at <a href="https://discord.com/download" target="_blank" rel="noopener">discord.com/download</a>.</div>
     </div>
   </div>
 </main>
@@ -424,7 +426,7 @@ function validate(){
     last: $("last").value.trim().length > 0,
     email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("email").value.trim()),
     phone: /^[+()\-.\s\d]{7,20}$/.test($("phone").value.trim()) && $("phone").value.replace(/\D/g,"").length >= 7,
-    discord: $("discord").value.trim().length > 1,
+    discord: $("discord").value.trim().length !== 1,
     age: age !== null && age >= 13 && age <= 99,
     gender: !!radio("gender"),
     webcam: !!radio("webcam"),
