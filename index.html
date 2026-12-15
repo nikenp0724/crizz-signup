@@ -58,6 +58,7 @@ input[type=text],input[type=tel],input[type=email],input[type=number],select,tex
   width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background-color:var(--soft);
   font:inherit;font-size:16px;color:var(--ink);transition:border-color .15s ease,background-color .15s ease;
 }
+input[type=text],input[type=tel],input[type=email],input[type=number],select{height:50px}
 textarea{min-height:96px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-bright);background-color:#fff}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
@@ -100,15 +101,16 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-bri
 .camfs{margin:14px -12px 0;padding:22px 12px;border:2px solid var(--blue);border-radius:16px;background-color:#F5F7FF}
 .camfs legend{float:left;width:100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .camfs legend + *{clear:both}
-.camfs + fieldset{padding-top:30px}
+.camfs + fieldset{margin-top:12px}
 .badge{display:inline-block;padding:3px 9px;border-radius:999px;background-color:var(--bad);color:#fff;font-size:11px;letter-spacing:.1em}
 .camlead{margin:0 0 14px;font-size:15px}
 .camlead b{font-family:var(--display);font-size:17px;color:var(--blue)}
 .choices.cam{flex-direction:column}
-.choices.cam .choice span{width:100%;justify-content:space-between;min-height:54px;border-radius:14px;background-color:#fff}
+.choices.cam .choice span{width:100%;justify-content:space-between;gap:10px;min-height:54px;border-radius:14px;background-color:#fff}
 .choices.cam .choice.top span{border-color:var(--blue);border-width:2px;font-size:16px;min-height:62px}
-.choices.cam .choice.top input:checked + span{background-color:var(--blue);color:#fff}
-.pick{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background-color:#E9A400;color:var(--ink)}
+.choices.cam .choice input:checked + span{background-color:var(--blue);border-color:var(--blue);color:#fff}
+.pick{white-space:nowrap;flex:none;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background-color:#E9A400;color:var(--ink)}
+@media (max-width:480px){.choices.cam .choice.top span{font-size:15px;padding-left:14px;padding-right:12px}.pick{font-size:11px;padding:3px 7px;letter-spacing:.04em}}
 .socials{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:480px){.socials{grid-template-columns:1fr}}
 .socials label{font-size:13px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:4px}
@@ -171,7 +173,6 @@ footer a{color:#fff}
         <div class="row2">
           <div class="q" data-q="email">
             <label for="email">Email</label>
-            <p class="hint">This is how we'll reach you, so double-check it.</p>
             <input type="email" id="email" name="email" maxlength="80" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com">
             <span class="err" hidden>Enter a real email.</span>
           </div>
@@ -183,7 +184,7 @@ footer a{color:#fff}
         </div>
         <div class="q" data-q="discord">
           <label for="discord">Discord username <span class="opt">(optional)</span></label>
-          <p class="hint">Not required to sign up. Segments are usually run on Discord though, so if you're picked you'll need an account.</p>
+          <p class="hint">We'll contact you by email. Segments are usually run on Discord though, so if you're picked you'll need an account.</p>
           <input type="text" id="discord" name="discord" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. crizzfan123">
           <span class="err" hidden>That doesn't look like a Discord username.</span>
         </div>
@@ -236,7 +237,7 @@ footer a{color:#fff}
           <span class="label" id="creatorL">Do you make content?</span>
           <p class="hint">YouTube, TikTok, Twitch, Instagram, anything counts.</p>
           <div class="choices big" role="radiogroup" aria-labelledby="creatorL">
-            <label class="choice"><input type="radio" name="creator" value="Yes"><span>Yes, I'm a creator</span></label>
+            <label class="choice"><input type="radio" name="creator" value="Yes"><span>Yes</span></label>
             <label class="choice"><input type="radio" name="creator" value="No"><span>No</span></label>
           </div>
           <span class="err" hidden>Pick one.</span>
